@@ -20,8 +20,9 @@ Code lives in `src/main/java/com/java/minidb/` (and sibling packages as we add e
       merging, hint files; why all keys must fit in RAM (~100 bytes per key in Java)
 
 ### Next: build (explained already, so start coding)
-1. [ ] **Bitcask** (warm-up, ~100 lines): append-only log + HashMap index + compaction.
-       Bonus: measure the keydir size with JOL (already in pom.xml).
+1. [x] **Bitcask:** built in `src/main/java/com/java/bitcask/` (`Bitcask`, `BitcaskDemo`).
+       put/get/delete, CRC checksums, file rotation, crash-safe merge, torn-write recovery.
+       Bonus (not done yet): measure the keydir size with JOL (already in pom.xml).
 2. [ ] **LSM tree:** memtable (skip list) -> WAL -> SSTables -> Bloom filter -> compaction.
        Bonus: write the same keys repeatedly, measure file sizes before/after compaction.
 3. [ ] **Copy-on-write B-tree:** never overwrite pages, swap the root (LMDB style)
