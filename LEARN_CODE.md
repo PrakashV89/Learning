@@ -19,6 +19,19 @@ Code lives in `src/main/java/com/java/minidb/` (and sibling packages as we add e
 - [x] **Bitcask explained:** append-only log + keydir HashMap, tombstones, file rotation,
       merging, hint files; why all keys must fit in RAM (~100 bytes per key in Java)
 
+### Reading mode (explanations only, no code or demos)
+The learner asked to focus on reading for now: explain topics simply and completely,
+one at a time, without writing code or demos unless asked.
+- [x] **B-tree / B+tree:** fanout, search, range scan via linked leaves, splits, deletes, costs
+- [x] **How SQL indexes are stored:** separate B+tree file, (key, row pointer) entries,
+      PostgreSQL ctid vs InnoDB clustered primary key, composite (leftmost prefix), covering
+- [x] **Index types:** B-tree, Hash, GIN, GiST/R-tree, BRIN, Bitmap, plus partial,
+      expression, unique, covering and clustered variants
+- [x] **GIN = inverted index:** row -> words flipped to word -> rows; words kept in a B-tree
+- [x] **R-tree:** bounding rectangles, pruning, overlap problem, R*-tree;
+      range search = DFS + pruning, nearest neighbour = best-first (priority queue, like Dijkstra)
+- [ ] **Next: copy-on-write B-tree** (never overwrite pages, swap the root; LMDB, Btrfs)
+
 ### Next: build (explained already, so start coding)
 1. [x] **Bitcask:** built in `src/main/java/com/java/bitcask/` (`Bitcask`, `BitcaskDemo`).
        put/get/delete, CRC checksums, file rotation, crash-safe merge, torn-write recovery.
