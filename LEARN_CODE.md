@@ -13,11 +13,17 @@ Code lives in `src/main/java/com/java/minidb/` (and sibling packages as we add e
       Overwrite-in-place, page N at byte `N * 8192`, tombstone deletes, in-memory TreeMap index.
 - [x] **Overview of the other approaches** (text files, Bitcask, LSM, copy-on-write B-tree,
       column files, mmap, one-file-per-record)
+- [x] **LSM tree explained:** memtable, WAL, SSTables, sparse index, Bloom filters, compaction
+- [x] **Space amplification:** size-tiered (~2x) vs leveled (~10%) compaction, B-tree half-empty
+      pages, RUM conjecture (Read / Update / Memory: pick two)
+- [x] **Bitcask explained:** append-only log + keydir HashMap, tombstones, file rotation,
+      merging, hint files; why all keys must fit in RAM (~100 bytes per key in Java)
 
-### Next: explain in detail, then build
-1. [ ] **LSM tree** (explained in detail; build next)
-       memtable (skip list) -> WAL -> SSTables -> Bloom filters -> compaction
-2. [ ] **Bitcask:** append-only log + HashMap index + compaction (~100 lines)
+### Next: build (explained already, so start coding)
+1. [ ] **Bitcask** (warm-up, ~100 lines): append-only log + HashMap index + compaction.
+       Bonus: measure the keydir size with JOL (already in pom.xml).
+2. [ ] **LSM tree:** memtable (skip list) -> WAL -> SSTables -> Bloom filter -> compaction.
+       Bonus: write the same keys repeatedly, measure file sizes before/after compaction.
 3. [ ] **Copy-on-write B-tree:** never overwrite pages, swap the root (LMDB style)
 4. [ ] **Column files:** one file per column, run-length / dictionary encoding (Parquet idea)
 5. [ ] **Memory-mapped files:** rewrite `PageFile` with `MappedByteBuffer`, compare
@@ -32,6 +38,50 @@ Code lives in `src/main/java/com/java/minidb/` (and sibling packages as we add e
 - **Overwrite in place** (slotted pages, B-tree): fast reads, needs a WAL for crash safety.
 - **Never overwrite, only append** (Bitcask, LSM, copy-on-write): fast writes and simple
   crash safety, needs compaction to clean up old versions.
+
+## Reading list
+
+Pair reading with building: after each chapter, write a small piece of code in this repo.
+⭐ = start here in each topic.
+
+### 1. Databases (continue the storage-engine topic)
+- ⭐ **Designing Data-Intensive Applications** (Martin Kleppmann): Ch 3 storage engines
+  (Bitcask, LSM, B-tree); then Ch 5-9 replication, partitioning, transactions, consistency
+- **Use The Index, Luke** (use-the-index-luke.com, free): how SQL indexes work, query tuning
+- **Database Internals** (Alex Petrov): deeper dive into B-trees, LSM, distributed DBs
+- **CMU 15-445 Database Systems** (Andy Pavlo, free on YouTube): storage lectures ~3-5
+- Source code to read: LevelDB (C++), BadgerDB / Pebble (Go)
+
+### 2. Java and concurrency (builds on the `threads` package)
+- ⭐ **Java Concurrency in Practice** (Brian Goetz): why locks, volatile, executors work
+- **JEP 444** (Virtual Threads), **JEP 453/480** (Structured Concurrency) on openjdk.org
+- **Effective Java** (Joshua Bloch): everyday Java best practices
+
+### 3. How computers really work
+- ⭐ **Operating Systems: Three Easy Pieces** (ostep.org, free): processes, memory,
+  file systems, mmap
+- **What Every Programmer Should Know About Memory** (Ulrich Drepper, free PDF): CPU caches
+- **Computer Systems: A Programmer's Perspective** (Bryant & O'Hallaron)
+
+### 4. Distributed systems
+- ⭐ **Martin Kleppmann's distributed systems lectures** (Cambridge, free on YouTube)
+- **Raft paper:** "In Search of an Understandable Consensus Algorithm"
+- **Bigtable** (Google, origin of the SSTable), **Dynamo** (Amazon), **Spanner** (Google) papers
+
+### 5. System design
+- ⭐ **System Design Interview Vol. 1** (Alex Xu)
+- **ByteByteGo** and **High Scalability** blogs
+
+### 6. Algorithms
+- **The Algorithm Design Manual** (Steven Skiena)
+- **NeetCode 150** roadmap (LeetCode problems by pattern)
+
+### Suggested order
+1. Now: DDIA Ch 3 + build Bitcask
+2. Next: DDIA Ch 5-9 + Java Concurrency in Practice (in parallel)
+3. Then: OSTEP (file systems + virtual memory parts)
+4. Later: distributed systems lectures, then the Raft paper
+5. Interviews: System Design Interview + NeetCode
 
 ## Other tracks to explore later
 - Modern Java concurrency: virtual threads, CompletableFuture, structured concurrency
