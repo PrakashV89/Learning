@@ -48,6 +48,61 @@ one at a time, without writing code or demos unless asked.
 - [ ] Write-ahead log + crash recovery (replay)
 - [ ] On-disk B+tree index (index stored as pages)
 
+## Track: Graph algorithms (reading mode, one topic at a time)
+
+To resume this track, say **"proceed with learn code graphs"**.
+
+### Tier 1: must know
+1. [x] **Graph basics and representation:** nodes, edges, directed/undirected,
+       weighted, adjacency list vs adjacency matrix
+2. [ ] **BFS:** queue, level by level, shortest path in unweighted graphs
+3. [ ] **DFS:** recursion/stack, backtracking, path exists, islands
+4. [ ] **Grid problems:** treating a 2D grid as a graph, flood fill, multi-source BFS
+5. [ ] **Topological sort:** Kahn's algorithm (BFS) and DFS version, DAGs, build order
+6. [ ] **Cycle detection:** undirected (parent check, Union-Find), directed (3 colours),
+       link to deadlocks
+7. [ ] **Dijkstra:** weighted shortest path with a min-heap (best-first search)
+8. [ ] **Union-Find:** find/union, path compression, union by rank
+
+### Tier 2: good to know
+9.  [ ] **Minimum spanning tree:** Kruskal (sort + Union-Find) and Prim (priority queue)
+10. [ ] **Bellman-Ford:** negative weights, negative cycle detection
+11. [ ] **Floyd-Warshall:** all-pairs shortest paths
+12. [ ] **Bipartite check:** two-colouring with BFS/DFS
+
+### Tier 3: advanced (later)
+13. [ ] **A\* search:** Dijkstra + heuristic
+14. [ ] **Strongly connected components:** Kosaraju, Tarjan
+15. [ ] **Bridges and articulation points:** Tarjan
+16. [ ] **Max flow / min cut:** Ford-Fulkerson, Edmonds-Karp
+17. [ ] **PageRank**
+
+### Which algorithm for which question?
+- Visit everything / does a path exist? -> BFS or DFS
+- Shortest path, all edges equal? -> BFS
+- Shortest path, weighted, no negatives? -> Dijkstra
+- Shortest path with negative weights? -> Bellman-Ford
+- Shortest path between all pairs (small graph)? -> Floyd-Warshall
+- Order tasks with dependencies? -> Topological sort
+- Same group? Merging groups? -> Union-Find
+- Connect everything as cheaply as possible? -> MST (Kruskal / Prim)
+- Is there a cycle / deadlock? -> DFS (colours) or Union-Find
+- Split into two non-conflicting groups? -> Bipartite check
+
+### Practice problems (LeetCode)
+- BFS / DFS: Number of Islands (200), Flood Fill (733), Clone Graph (133)
+- Grid BFS: Rotting Oranges (994), 01 Matrix (542)
+- Topological sort: Course Schedule (207), Course Schedule II (210)
+- Dijkstra: Network Delay Time (743), Path with Minimum Effort (1631)
+- Union-Find: Number of Provinces (547), Redundant Connection (684)
+- MST: Min Cost to Connect All Points (1584)
+- Bipartite: Is Graph Bipartite? (785)
+
+### Reading
+- **The Algorithm Design Manual** (Skiena), Ch 5-6 (graph traversal, weighted graphs)
+- **William Fiset's graph algorithms playlist** (free on YouTube), animated
+- **NeetCode 150**, "Graphs" and "Advanced Graphs" sections
+
 ## Key idea to remember
 - **Overwrite in place** (slotted pages, B-tree): fast reads, needs a WAL for crash safety.
 - **Never overwrite, only append** (Bitcask, LSM, copy-on-write): fast writes and simple
