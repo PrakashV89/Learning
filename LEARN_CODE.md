@@ -51,11 +51,13 @@ one at a time, without writing code or demos unless asked.
 ## Track: Graph algorithms (reading mode, one topic at a time)
 
 To resume this track, say **"proceed with learn code graphs"**.
+Format: explain each algorithm in levels, simple to complex: idea (analogy), step by step,
+how it works, code idea (pseudocode), going deeper (why, speed, mistakes), advanced variations.
 
 ### Tier 1: must know
 1. [x] **Graph basics and representation:** nodes, edges, directed/undirected,
        weighted, adjacency list vs adjacency matrix
-2. [ ] **BFS:** queue, level by level, shortest path in unweighted graphs
+2. [x] **BFS:** queue, level by level, shortest path in unweighted graphs
 3. [ ] **DFS:** recursion/stack, backtracking, path exists, islands
 4. [ ] **Grid problems:** treating a 2D grid as a graph, flood fill, multi-source BFS
 5. [ ] **Topological sort:** Kahn's algorithm (BFS) and DFS version, DAGs, build order
